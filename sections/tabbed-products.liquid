@@ -1,0 +1,95 @@
+{% liquid
+  assign new_collection = collections[section.settings.new_collection]
+  assign best_collection = collections[section.settings.best_collection]
+  assign sale_collection = collections[section.settings.sale_collection]
+%}
+
+<section class="tabbed-products section-spacing">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.heading }}</h2>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="new">New Arrivals</button>
+      <button class="tab-btn" data-tab="best">Best Sellers</button>
+      <button class="tab-btn" data-tab="sale">On Sale</button>
+    </div>
+    
+    <div class="tab-content active" data-content="new">
+      <div class="product-grid product-grid--{{ section.settings.products_per_row }}">
+        {% for product in new_collection.products limit: 8 %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="tab-content" data-content="best">
+      <div class="product-grid product-grid--{{ section.settings.products_per_row }}">
+        {% for product in best_collection.products limit: 8 %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="tab-content" data-content="sale">
+      <div class="product-grid product-grid--{{ section.settings.products_per_row }}">
+        {% for product in sale_collection.products limit: 8 %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs { display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; border-bottom: 2px solid var(--color-border); }
+.tab-btn { background: none; border: none; padding: 1rem 2rem; font-size: 1rem; font-weight: 600; cursor: pointer; position: relative; transition: color 0.3s; }
+.tab-btn:hover { color: var(--color-primary); }
+.tab-btn.active { color: var(--color-primary); }
+.tab-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: var(--color-primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.product-grid { display: grid; gap: 2rem; margin-top: 2rem; }
+.product-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.product-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.product-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) {
+  .product-grid--4 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .tabs { overflow-x: auto; justify-content: flex-start; }
+  .tab-btn { padding: 1rem; white-space: nowrap; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      const section = btn.closest('.tabbed-products');
+      
+      section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      section.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      btn.classList.add('active');
+      section.querySelector(`[data-content="${tab}"]`).classList.add('active');
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Tabbed Products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Category" },
+    { "type": "collection", "id": "new_collection", "label": "New Arrivals Collection" },
+    { "type": "collection", "id": "best_collection", "label": "Best Sellers Collection" },
+    { "type": "collection", "id": "sale_collection", "label": "Sale Collection" },
+    { "type": "range", "id": "products_per_row", "min": 2, "max": 4, "step": 1, "label": "Products Per Row", "default": 4 }
+  ],
+  "presets": [{ "name": "Tabbed Products" }]
+}
+{% endschema %}

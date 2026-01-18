@@ -1,0 +1,36 @@
+<div class="custom-liquid section">
+  <div class="container">
+    <div class="custom-liquid__content">
+      {{ section.settings.liquid_code }}
+    </div>
+  </div>
+</div>
+
+<style>
+  .custom-liquid {
+    padding: var(--spacing-sections) 0;
+  }
+
+  .custom-liquid__content {
+    /* Add any default styling here */
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "liquid_code",
+      "label": "Liquid Code",
+      "info": "Write custom Liquid code here. You have access to all Liquid objects and filters."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid"
+    }
+  ]
+}
+{% endschema %}

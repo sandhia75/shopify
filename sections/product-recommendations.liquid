@@ -1,0 +1,53 @@
+<div class="section product-recommendations" data-product-id="{{ product.id }}">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="product-recommendations__container">
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        <div class="grid grid--4-col">
+          {%- for product in recommendations.products limit: section.settings.products_to_show -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Fetch product recommendations
+  fetch(`/recommendations/products.json?product_id={{ product.id }}&limit={{ section.settings.products_to_show }}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.products && data.products.length > 0) {
+        // Recommendations loaded via Shopify's recommendation engine
+      }
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Products to Show",
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

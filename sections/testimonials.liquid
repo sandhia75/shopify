@@ -1,0 +1,207 @@
+{{ 'testimonials.css' | asset_url | stylesheet_tag }}
+
+<section class="testimonials-section" data-section-id="{{ section.id }}">
+  <div class="container">
+    {% if section.settings.heading != blank %}
+      <div class="testimonials-header">
+        <h2 class="testimonials-title">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="testimonials-subtitle">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="testimonials-grid" data-auto-rotate="{{ section.settings.auto_rotate }}" data-rotate-speed="{{ section.settings.rotate_speed }}">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="{{ forloop.index0 | times: 100 }}">
+          <div class="testimonial-content">
+            <div class="stars">
+              {% for i in (1..5) %}
+                <span class="star {% if i <= block.settings.rating %}filled{% endif %}">★</span>
+              {% endfor %}
+            </div>
+            <blockquote class="testimonial-text">{{ block.settings.review }}</blockquote>
+            <div class="testimonial-author">
+              {% if block.settings.avatar != blank %}
+                <img src="{{ block.settings.avatar | img_url: '60x60' }}" alt="{{ block.settings.name }}" class="author-avatar">
+              {% endif %}
+              <div class="author-info">
+                <cite class="author-name">{{ block.settings.name }}</cite>
+                {% if block.settings.title != blank %}
+                  <span class="author-title">{{ block.settings.title }}</span>
+                {% endif %}
+                {% if block.settings.verified %}
+                  <span class="verified-badge">✓ Verified Purchase</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_stats %}
+      <div class="social-proof-stats" data-aos="fade-up">
+        <div class="stat-item">
+          <span class="stat-number" data-count="{{ section.settings.total_reviews }}">0</span>
+          <span class="stat-label">Total Reviews</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="{{ section.settings.average_rating | times: 10 }}">0</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="{{ section.settings.happy_customers }}">0</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script src="{{ 'testimonials.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "What Our Customers Say",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "default": true,
+      "label": "Auto-rotate testimonials"
+    },
+    {
+      "type": "range",
+      "id": "rotate_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s",
+      "label": "Rotation speed"
+    },
+    {
+      "type": "header",
+      "content": "Social Proof Statistics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "default": true,
+      "label": "Show statistics"
+    },
+    {
+      "type": "number",
+      "id": "total_reviews",
+      "default": 1250,
+      "label": "Total reviews"
+    },
+    {
+      "type": "number",
+      "id": "average_rating",
+      "default": 48,
+      "label": "Average rating (x10)"
+    },
+    {
+      "type": "number",
+      "id": "happy_customers",
+      "default": 5000,
+      "label": "Happy customers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review text"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Customer title/location"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer photo"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star rating"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "default": false,
+          "label": "Verified purchase"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "review": "Amazing product! Exceeded my expectations in every way.",
+            "name": "Sarah Johnson",
+            "title": "New York, NY",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review": "Great quality and fast shipping. Will definitely order again!",
+            "name": "Mike Chen",
+            "title": "Los Angeles, CA",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review": "Outstanding customer service and beautiful products.",
+            "name": "Emma Davis",
+            "title": "Chicago, IL",
+            "rating": 4,
+            "verified": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

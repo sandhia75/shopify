@@ -1,0 +1,151 @@
+<div class="section image-with-text" style="background: {{ section.settings.background_color }};">
+  <div class="container">
+    <div class="image-with-text__layout image-with-text__layout--{{ section.settings.layout }}">
+      <div class="image-with-text__image">
+        {%- if section.settings.image -%}
+          <img 
+            src="{{ section.settings.image | img_url: '800x' }}" 
+            alt="{{ section.settings.title }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      <div class="image-with-text__content">
+        {%- if section.settings.title != blank -%}
+          <h2 class="image-with-text__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="image-with-text__text">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link }}" class="button button--primary">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .image-with-text {
+    padding: var(--spacing-sections) 0;
+  }
+
+  .image-with-text__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .image-with-text__layout--image-right {
+    direction: rtl;
+  }
+
+  .image-with-text__layout--image-right > * {
+    direction: ltr;
+  }
+
+  .image-with-text__image {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+
+  .image-with-text__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .image-with-text__title {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .image-with-text__text {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .image-with-text__layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .image-with-text__layout--image-right {
+      direction: ltr;
+    }
+
+    .image-with-text__title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "About Our Brand"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Tell your brand's story and connect with customers."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "image-left", "label": "Image Left" },
+        { "value": "image-right", "label": "Image Right" }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text"
+    }
+  ]
+}
+{% endschema %}

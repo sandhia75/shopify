@@ -1,0 +1,301 @@
+<div class="lookbook section">
+  <div class="container-fluid">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <div class="lookbook__wrapper">
+      {%- if section.settings.image -%}
+        <div class="lookbook__image">
+          <img src="{{ section.settings.image | img_url: '1920x' }}" alt="{{ section.settings.title }}" loading="lazy">
+          
+          {%- for block in section.blocks -%}
+            <button 
+              class="lookbook__hotspot" 
+              style="left: {{ block.settings.position_x }}%; top: {{ block.settings.position_y }}%;"
+              data-product-id="{{ block.settings.product.id }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="lookbook__hotspot-dot"></span>
+              <span class="lookbook__hotspot-pulse"></span>
+            </button>
+            
+            <div class="lookbook__product-card" data-product-id="{{ block.settings.product.id }}">
+              {%- if block.settings.product -%}
+                <div class="lookbook__product-image">
+                  <img src="{{ block.settings.product.featured_image | img_url: '200x' }}" alt="{{ block.settings.product.title }}">
+                </div>
+                <div class="lookbook__product-info">
+                  <h4>{{ block.settings.product.title }}</h4>
+                  <p class="lookbook__product-price">{{ block.settings.product.price | money }}</p>
+                  <a href="{{ block.settings.product.url }}" class="button button--small button--primary">
+                    View Product
+                  </a>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="lookbook__placeholder">
+          {{ 'lifestyle-1' | placeholder_svg_tag }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .lookbook {
+    padding: var(--spacing-sections) 0;
+  }
+
+  .lookbook__wrapper {
+    position: relative;
+    max-width: 1400px;
+    margin: 3rem auto 0;
+  }
+
+  .lookbook__image {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lookbook__image img {
+    width: 100%;
+    display: block;
+  }
+
+  .lookbook__hotspot {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+
+  .lookbook__hotspot-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+
+  .lookbook__hotspot:hover .lookbook__hotspot-dot {
+    background: var(--color-primary);
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  .lookbook__hotspot-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  .lookbook__product-card {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    width: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .lookbook__product-card.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .lookbook__product-image {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lookbook__product-image img {
+    width: 100%;
+    display: block;
+  }
+
+  .lookbook__product-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+  }
+
+  .lookbook__product-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .button--small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .lookbook__product-card {
+      width: 240px;
+      padding: 1rem;
+    }
+
+    .lookbook__hotspot {
+      width: 32px;
+      height: 32px;
+    }
+
+    .lookbook__hotspot-dot {
+      width: 12px;
+      height: 12px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hotspots = document.querySelectorAll('.lookbook__hotspot');
+    const cards = document.querySelectorAll('.lookbook__product-card');
+
+    hotspots.forEach(hotspot => {
+      hotspot.addEventListener('click', (e) => {
+        const productId = hotspot.dataset.productId;
+        const card = document.querySelector(`.lookbook__product-card[data-product-id="${productId}"]`);
+        
+        // Close all other cards
+        cards.forEach(c => c.classList.remove('active'));
+        
+        // Position and show card
+        if (card) {
+          const rect = hotspot.getBoundingClientRect();
+          const containerRect = hotspot.closest('.lookbook__image').getBoundingClientRect();
+          
+          let left = rect.left - containerRect.left + 20;
+          let top = rect.top - containerRect.top;
+          
+          // Adjust if card would go off-screen
+          if (left + 280 > containerRect.width) {
+            left = rect.left - containerRect.left - 280 - 20;
+          }
+          
+          card.style.left = left + 'px';
+          card.style.top = top + 'px';
+          card.classList.add('active');
+        }
+      });
+    });
+
+    // Close cards when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lookbook__hotspot') && !e.target.closest('.lookbook__product-card')) {
+        cards.forEach(c => c.classList.remove('active'));
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop The Look"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lookbook Image",
+      "info": "Upload a lifestyle image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product Hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "position_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal Position",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical Position",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook"
+    }
+  ]
+}
+{% endschema %}

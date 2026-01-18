@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {{ content_for_header }}
+
+  {%- liquid
+    assign body_font = settings.font_body
+    assign heading_font = settings.font_heading
+  -%}
+
+  <style>
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-secondary: {{ settings.color_secondary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-background: {{ settings.color_background }};
+      --color-text: {{ settings.color_text }};
+      --color-text-light: {{ settings.color_text_light }};
+      --color-border: {{ settings.color_border }};
+      
+      --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+      --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+      --font-size-base: {{ settings.font_size_base }}px;
+      
+      --container-width: {{ settings.container_width }}px;
+      --border-radius: {{ settings.border_radius }}px;
+      --spacing-sections: {{ settings.spacing_sections }}px;
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  
+  {%- if template contains 'product' -%}
+    {{ 'product.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  
+  {%- if template contains 'collection' -%}
+    {{ 'collection.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
+  
+  {%- if template contains 'product' -%}
+    <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  
+  {%- if settings.cart_type == 'drawer' -%}
+    <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</head>
+
+<body class="template-{{ template.name }}">
+  <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+    {{ 'accessibility.skip_to_text' | t }}
+  </a>
+
+  {%- section 'announcement-bar' -%}
+  {%- section 'header' -%}
+
+  <main id="MainContent" class="main-content" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {%- section 'footer' -%}
+
+  {%- if settings.cart_type == 'drawer' -%}
+    {%- section 'cart-drawer' -%}
+  {%- endif -%}
+
+  <div id="quick-view-modal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <div id="quick-view-content"></div>
+    </div>
+  </div>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" style="display: none;">
+    <div class="mobile-menu-content">
+      <button class="mobile-menu-close" aria-label="Close">&times;</button>
+      <div id="mobile-menu-navigation"></div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<div class="countdown-timer section" style="background: {{ section.settings.background_color }};">
+  <div class="container">
+    <div class="countdown-timer__wrapper">
+      {%- if section.settings.title != blank -%}
+        <h2 class="countdown-timer__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      
+      {%- if section.settings.subtitle != blank -%}
+        <p class="countdown-timer__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      
+      <div class="countdown-timer__display" data-end-date="{{ section.settings.end_date }}">
+        <div class="countdown-timer__item">
+          <span class="countdown-timer__value" data-days>00</span>
+          <span class="countdown-timer__label">Days</span>
+        </div>
+        <div class="countdown-timer__separator">:</div>
+        <div class="countdown-timer__item">
+          <span class="countdown-timer__value" data-hours>00</span>
+          <span class="countdown-timer__label">Hours</span>
+        </div>
+        <div class="countdown-timer__separator">:</div>
+        <div class="countdown-timer__item">
+          <span class="countdown-timer__value" data-minutes>00</span>
+          <span class="countdown-timer__label">Minutes</span>
+        </div>
+        <div class="countdown-timer__separator">:</div>
+        <div class="countdown-timer__item">
+          <span class="countdown-timer__value" data-seconds>00</span>
+          <span class="countdown-timer__label">Seconds</span>
+        </div>
+      </div>
+      
+      {%- if section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--primary button--large">
+          {{ section.settings.button_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .countdown-timer {
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .countdown-timer__title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+  }
+
+  .countdown-timer__subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: 3rem;
+  }
+
+  .countdown-timer__display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .countdown-timer__item {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    min-width: 120px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .countdown-timer__item:hover {
+    transform: translateY(-4px);
+  }
+
+  .countdown-timer__value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .countdown-timer__label {
+    display: block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-light);
+    font-weight: 600;
+  }
+
+  .countdown-timer__separator {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .countdown-timer__display {
+      gap: 0.5rem;
+    }
+
+    .countdown-timer__item {
+      padding: 1.5rem 1rem;
+      min-width: 80px;
+    }
+
+    .countdown-timer__value {
+      font-size: 2rem;
+    }
+
+    .countdown-timer__label {
+      font-size: 0.75rem;
+    }
+
+    .countdown-timer__separator {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  class CountdownTimer {
+    constructor(element) {
+      this.element = element;
+      this.endDate = new Date(element.dataset.endDate).getTime();
+      this.daysEl = element.querySelector('[data-days]');
+      this.hoursEl = element.querySelector('[data-hours]');
+      this.minutesEl = element.querySelector('[data-minutes]');
+      this.secondsEl = element.querySelector('[data-seconds]');
+      
+      this.update();
+      this.interval = setInterval(() => this.update(), 1000);
+    }
+
+    update() {
+      const now = new Date().getTime();
+      const distance = this.endDate - now;
+
+      if (distance < 0) {
+        clearInterval(this.interval);
+        this.daysEl.textContent = '00';
+        this.hoursEl.textContent = '00';
+        this.minutesEl.textContent = '00';
+        this.secondsEl.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      this.daysEl.textContent = String(days).padStart(2, '0');
+      this.hoursEl.textContent = String(hours).padStart(2, '0');
+      this.minutesEl.textContent = String(minutes).padStart(2, '0');
+      this.secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const timers = document.querySelectorAll('.countdown-timer__display');
+    timers.forEach(timer => new CountdownTimer(timer));
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Limited Time Offer"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Hurry! Sale ends soon"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End Date",
+      "info": "Format: YYYY-MM-DD HH:MM:SS (e.g., 2026-12-31 23:59:59)",
+      "default": "2026-12-31 23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f9fafb"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer"
+    }
+  ]
+}
+{% endschema %}

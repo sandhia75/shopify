@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+    "sections": {
+        "hero-slider": {
+            "type": "hero-slider",
+            "blocks": {
+                "slide-1": {
+                    "type": "slide",
+                    "settings": {
+                        "subheading": "Welcome to Our Store",
+                        "heading": "Discover Amazing Products",
+                        "button_text": "Shop Now",
+                        "button_link": "/collections/all",
+                        "text_alignment": "left",
+                        "overlay_color": "#000000",
+                        "overlay_opacity": 40
+                    }
+                },
+                "slide-2": {
+                    "type": "slide",
+                    "settings": {
+                        "subheading": "New Arrivals",
+                        "heading": "Fresh Styles Just In",
+                        "button_text": "Explore Collection",
+                        "button_link": "/collections/new",
+                        "text_alignment": "center",
+                        "overlay_color": "#1f2937",
+                        "overlay_opacity": 50
+                    }
+                }
+            },
+            "block_order": [
+                "slide-1",
+                "slide-2"
+            ],
+            "settings": {
+                "slide_height": 600
+            }
+        },
+        "featured-collection-1": {
+            "type": "featured-collection",
+            "settings": {
+                "title": "Featured Products",
+                "subtitle": "Check out our most popular items",
+                "products_to_show": 8,
+                "products_per_row": 4,
+                "show_view_all": true
+            }
+        },
+        "image-with-text": {
+            "type": "image-with-text",
+            "settings": {
+                "title": "About Our Brand",
+                "text": "We're dedicated to bringing you the finest products with exceptional quality and service.",
+                "button_text": "Learn More",
+                "button_link": "/pages/about",
+                "layout": "image-left"
+            }
+        },
+        "featured-collection-2": {
+            "type": "featured-collection",
+            "settings": {
+                "title": "Trending Now",
+                "subtitle": "What everyone's talking about",
+                "products_to_show": 4,
+                "products_per_row": 4,
+                "show_view_all": true
+            }
+        },
+        "newsletter": {
+            "type": "newsletter",
+            "settings": {
+                "title": "Join Our Newsletter",
+                "subtitle": "Subscribe to get special offers, free giveaways, and updates.",
+                "background_color": "#f9fafb"
+            }
+        }
+    },
+    "order": [
+        "hero-slider",
+        "featured-collection-1",
+        "image-with-text",
+        "featured-collection-2",
+        "newsletter"
+    ]
+}

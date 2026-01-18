@@ -1,0 +1,17 @@
+<div class="price">
+  {%- if product.price_varies -%}
+    <span class="price__current">
+      {{ 'products.product.from_price' | t: price: product.price_min | money }}
+    </span>
+  {%- else -%}
+    <span class="price__current{% if product.compare_at_price > product.price %} price--on-sale{% endif %}">
+      {{ product.price | money }}
+    </span>
+    
+    {%- if product.compare_at_price > product.price -%}
+      <span class="price__compare">
+        {{ product.compare_at_price | money }}
+      </span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

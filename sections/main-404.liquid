@@ -1,0 +1,66 @@
+<div class="main-404 section">
+  <div class="container">
+    <div class="error-404">
+      <h1 class="error-404__code">404</h1>
+      <h2 class="error-404__title">{{ '404.title' | t }}</h2>
+      <p class="error-404__subtitle">{{ '404.subtitle' | t }}</p>
+      
+      <a href="/" class="button button--primary">
+        {{ '404.button' | t }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .main-404 {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-404 {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .error-404__code {
+    font-size: 8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .error-404__title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .error-404__subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 768px) {
+    .error-404__code {
+      font-size: 5rem;
+    }
+
+    .error-404__title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main 404"
+}
+{% endschema %}

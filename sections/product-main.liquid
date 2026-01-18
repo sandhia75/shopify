@@ -1,0 +1,302 @@
+<div class="section product-main">
+  <div class="container">
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          <img 
+            class="product-gallery__main-image"
+            src="{{ product.featured_image | img_url: '1000x' }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            data-enable-zoom="{{ section.settings.enable_image_zoom }}"
+          >
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbnails">
+            {%- for image in product.images limit: 5 -%}
+              <button 
+                class="product-gallery__thumbnail{% if forloop.first %} active{% endif %}"
+                data-image="{{ image | img_url: '1000x' }}"
+                data-srcset="{{ image | img_url: '1000x' }}"
+              >
+                <img src="{{ image | img_url: '150x' }}" alt="{{ image.alt | escape }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-info">
+        {%- if section.settings.show_vendor and product.vendor -%}
+          <p class="product-vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="product-title">{{ product.title }}</h1>
+
+        <div class="product-price">
+          <div class="price">
+            <span class="price__current product-price__current">{{ product.selected_or_first_available_variant.price | money }}</span>
+            {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+              <span class="price__compare product-price__compare">
+                {{ product.selected_or_first_available_variant.compare_at_price | money }}
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-description">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        {%- form 'product', product, class: 'product-form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <script type="application/json" id="product-variants">
+            {{ product.variants | json }}
+          </script>
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-options">
+              {%- for option in product.options_with_values -%}
+                <div class="product-option">
+                  <label class="product-option__label">{{ option.name }}</label>
+                  
+                  {%- if option.name == 'Color' or option.name == 'Colour' -%}
+                    <div class="color-swatches">
+                      {%- for value in option.values -%}
+                        <button
+                          type="button"
+                          class="color-swatch{% if forloop.first %} active{% endif %}"
+                          data-option-name="options[{{ option.position }}]"
+                          data-value="{{ value }}"
+                          style="background-color: {{ value | handle }};"
+                          title="{{ value }}"
+                        >
+                          <span class="visually-hidden">{{ value }}</span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- else -%}
+                    <select name="options[{{ option.position }}]" class="product-option__select">
+                      {%- for value in option.values -%}
+                        <option value="{{ value }}">{{ value }}</option>
+                      {%- endfor -%}
+                    </select>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          {%- if section.settings.show_quantity_selector -%}
+            <div class="product-quantity">
+              <label>{{ 'products.product.quantity' | t }}</label>
+              <div class="quantity-selector">
+                <button type="button" class="quantity-selector__decrease" aria-label="Decrease quantity">-</button>
+                <input 
+                  type="number" 
+                  name="quantity" 
+                  value="1" 
+                  min="1"
+                  class="quantity-selector__input"
+                  aria-label="Quantity"
+                >
+                <button type="button" class="quantity-selector__increase" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <button 
+            type="submit" 
+            name="add"
+            class="button button--primary button--full-width product-form__submit"
+            data-add-text="{{ 'products.product.add_to_cart' | t }}"
+            data-sold-out-text="{{ 'products.product.sold_out' | t }}"
+            {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+          >
+            {%- if product.selected_or_first_available_variant.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+
+          <div class="product-availability">
+            {%- if product.selected_or_first_available_variant.available -%}
+              In stock
+            {%- else -%}
+              Out of stock
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-main {
+    padding: 3rem 0;
+  }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .product-gallery__main {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: var(--color-border);
+  }
+
+  .product-gallery__main-image {
+    width: 100%;
+    cursor: zoom-in;
+  }
+
+  .product-gallery__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+  }
+
+  .product-gallery__thumbnail {
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    background: none;
+    padding: 0;
+  }
+
+  .product-gallery__thumbnail.active,
+  .product-gallery__thumbnail:hover {
+    border-color: var(--color-primary);
+  }
+
+  .product-gallery__thumbnail img {
+    width: 100%;
+    display: block;
+  }
+
+  .product-vendor {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .product-price {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .product-description {
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+  }
+
+  .product-option {
+    margin-bottom: 1.5rem;
+  }
+
+  .product-option__label {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .color-swatches {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: none;
+    padding: 0;
+  }
+
+  .color-swatch.active,
+  .color-swatch:hover {
+    border-color: var(--color-primary);
+    transform: scale(1.1);
+  }
+
+  .product-option__select {
+    width: 100%;
+  }
+
+  .product-quantity {
+    margin-bottom: 1.5rem;
+  }
+
+  .product-quantity label {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .product-availability {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  .product-availability--in-stock {
+    color: #10b981;
+  }
+
+  .product-availability--out-of-stock {
+    color: #ef4444;
+  }
+
+  @media (max-width: 1024px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Main",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "label": "Enable Image Zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show Vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "label": "Show Quantity Selector",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

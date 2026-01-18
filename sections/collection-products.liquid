@@ -1,0 +1,508 @@
+<div class="collection-products section collection-products--premium">
+  <div class="container">
+    <div class="collection-toolbar">
+      <div class="collection-toolbar__left">
+        <div class="collection-toolbar__count">
+          {{ collection.all_products_count }} {{ 'collections.general.products' | t }}
+        </div>
+        
+        {%- if section.settings.enable_filters -%}
+          <button class="collection-toolbar__filter-toggle" id="filter-toggle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filters
+          </button>
+        {%- endif -%}
+      </div>
+
+      <div class="collection-toolbar__right">
+        {%- if section.settings.enable_view_toggle -%}
+          <div class="collection-toolbar__view">
+            <button class="view-toggle view-toggle--grid active" data-view="grid">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </button>
+            <button class="view-toggle view-toggle--list" data-view="list">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.enable_sorting -%}
+          <div class="collection-toolbar__sort">
+            <label for="SortBy">{{ 'collections.general.sort_by' | t }}</label>
+            <select id="SortBy" aria-describedby="a11y-refresh-page-message">
+              <option value="manual">{{ 'collections.sorting.featured' | t }}</option>
+              <option value="best-selling">{{ 'collections.sorting.best_selling' | t }}</option>
+              <option value="title-ascending">{{ 'collections.sorting.alphabetically_a_z' | t }}</option>
+              <option value="title-descending">{{ 'collections.sorting.alphabetically_z_a' | t }}</option>
+              <option value="price-ascending">{{ 'collections.sorting.price_low_to_high' | t }}</option>
+              <option value="price-descending">{{ 'collections.sorting.price_high_to_low' | t }}</option>
+              <option value="created-descending">{{ 'collections.sorting.date_new_to_old' | t }}</option>
+              <option value="created-ascending">{{ 'collections.sorting.date_old_to_new' | t }}</option>
+            </select>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="collection-content">
+      {%- if section.settings.enable_filters -%}
+        <div class="collection-sidebar" id="collection-sidebar">
+          <div class="collection-filters">
+            <h3>Filter Products</h3>
+            
+            {%- for filter in collection.filters -%}
+              <div class="filter-group">
+                <h4>{{ filter.label }}</h4>
+                {%- for value in filter.values -%}
+                  <label class="filter-option">
+                    <input type="checkbox" name="{{ filter.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %}>
+                    <span>{{ value.label }} ({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="collection-main">
+        {%- if collection.products.size > 0 -%}
+          <div class="products-grid grid grid--{{ section.settings.products_per_row }}-col" id="products-grid">
+            {%- for product in collection.products -%}
+              {% render 'product-card-premium', product: product, collection_view: true %}
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        {%- else -%}
+          <div class="collection-empty">
+            <p>{{ 'collections.general.no_products' | t }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .collection-products--premium {
+    padding: 2rem 0;
+  }
+
+  .collection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border);
+  }
+
+  .collection-toolbar__left,
+  .collection-toolbar__right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .collection-toolbar__count {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 1.125rem;
+  }
+
+  .collection-toolbar__filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .collection-toolbar__filter-toggle:hover {
+    background: var(--color-secondary);
+    transform: translateY(-2px);
+  }
+
+  .collection-toolbar__view {
+    display: flex;
+    background: var(--color-background-alt);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .view-toggle {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--color-text-light);
+    transition: all 0.3s ease;
+  }
+
+  .view-toggle.active {
+    background: white;
+    color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .collection-toolbar__sort {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .collection-toolbar__sort label {
+    font-weight: 600;
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .collection-toolbar__sort select {
+    min-width: 200px;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .collection-toolbar__sort select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .collection-content {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .collection-sidebar {
+    flex: 0 0 280px;
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    height: fit-content;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border);
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .collection-sidebar.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .collection-filters h3 {
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+    font-size: 1.25rem;
+  }
+
+  .filter-group {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .filter-group:last-child {
+    border-bottom: none;
+  }
+
+  .filter-group h4 {
+    margin-bottom: 1rem;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .filter-option:hover {
+    color: var(--color-primary);
+  }
+
+  .filter-option input {
+    margin: 0;
+  }
+
+  .collection-main {
+    flex: 1;
+  }
+
+  .products-grid {
+    transition: all 0.3s ease;
+  }
+
+  .products-grid.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .collection-empty {
+    text-align: center;
+    padding: 4rem 0;
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (max-width: 1024px) {
+    .collection-content {
+      flex-direction: column;
+    }
+
+    .collection-sidebar {
+      flex: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      z-index: 1000;
+      overflow-y: auto;
+      transform: translateX(-100%);
+    }
+
+    .collection-sidebar.active {
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .collection-toolbar {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+      padding: 1rem;
+    }
+
+    .collection-toolbar__left,
+    .collection-toolbar__right {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .collection-toolbar__sort {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .collection-toolbar__sort select {
+      min-width: auto;
+    }
+  }
+</style>
+
+<script>
+  class CollectionManager {
+    constructor() {
+      this.init();
+    }
+
+    init() {
+      this.setupSorting();
+      this.setupViewToggle();
+      this.setupFilters();
+    }
+
+    setupSorting() {
+      const sortSelect = document.getElementById('SortBy');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sort_by', e.target.value);
+          window.location.href = url.toString();
+        });
+
+        // Set current sort value
+        const urlParams = new URLSearchParams(window.location.search);
+        const sortBy = urlParams.get('sort_by');
+        if (sortBy) sortSelect.value = sortBy;
+      }
+    }
+
+    setupViewToggle() {
+      const viewToggles = document.querySelectorAll('.view-toggle');
+      const productsGrid = document.getElementById('products-grid');
+
+      viewToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          const view = e.target.closest('.view-toggle').dataset.view;
+          
+          viewToggles.forEach(t => t.classList.remove('active'));
+          e.target.closest('.view-toggle').classList.add('active');
+
+          if (view === 'list') {
+            productsGrid.classList.add('list-view');
+          } else {
+            productsGrid.classList.remove('list-view');
+          }
+
+          localStorage.setItem('collection-view', view);
+        });
+      });
+
+      // Restore saved view
+      const savedView = localStorage.getItem('collection-view');
+      if (savedView === 'list') {
+        document.querySelector('.view-toggle--list')?.click();
+      }
+    }
+
+    setupFilters() {
+      const filterToggle = document.getElementById('filter-toggle');
+      const sidebar = document.getElementById('collection-sidebar');
+
+      if (filterToggle && sidebar) {
+        filterToggle.addEventListener('click', () => {
+          sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!sidebar.contains(e.target) && !filterToggle.contains(e.target)) {
+            sidebar.classList.remove('active');
+          }
+        });
+      }
+
+      // Filter functionality
+      const filterInputs = document.querySelectorAll('.filter-option input');
+      filterInputs.forEach(input => {
+        input.addEventListener('change', () => {
+          this.applyFilters();
+        });
+      });
+    }
+
+    applyFilters() {
+      const url = new URL(window.location.href);
+      const filterInputs = document.querySelectorAll('.filter-option input:checked');
+      
+      // Clear existing filter params
+      const params = new URLSearchParams(url.search);
+      for (const [key] of params) {
+        if (key.startsWith('filter.')) {
+          params.delete(key);
+        }
+      }
+
+      // Add selected filters
+      filterInputs.forEach(input => {
+        params.append(input.name, input.value);
+      });
+
+      url.search = params.toString();
+      window.location.href = url.toString();
+    }
+  }
+
+  // Initialize when DOM is loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    new CollectionManager();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Products per Row",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_view_toggle",
+      "label": "Enable Grid/List View Toggle",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Functionality"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable Sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable Filters Sidebar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable Quick Add to Cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_color_swatches",
+      "label": "Enable Color Swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_slider",
+      "label": "Enable Product Image Slider",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

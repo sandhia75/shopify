@@ -1,0 +1,105 @@
+{{ 'tabs.css' | asset_url | stylesheet_tag }}
+
+<div class="tabs-section">
+  <div class="tabs-container">
+    <div class="tabs-nav">
+      {% for block in section.blocks %}
+        <button class="tab-button{% if forloop.first %} active{% endif %}" data-tab="{{ forloop.index }}">
+          {{ block.settings.tab_title }}
+        </button>
+      {% endfor %}
+    </div>
+    
+    <div class="tabs-content">
+      {% for block in section.blocks %}
+        <div class="tab-panel{% if forloop.first %} active{% endif %}" data-panel="{{ forloop.index }}">
+          <div class="tab-content">
+            {% if block.settings.content_type == 'text' %}
+              <div class="tab-text">{{ block.settings.text_content }}</div>
+            {% elsif block.settings.content_type == 'image' %}
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | img_url: '800x' }}" alt="{{ block.settings.image.alt }}">
+              {% endif %}
+            {% elsif block.settings.content_type == 'mixed' %}
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | img_url: '400x' }}" alt="{{ block.settings.image.alt }}">
+              {% endif %}
+              <div class="tab-text">{{ block.settings.text_content }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabButtons = document.querySelectorAll('.tab-button');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const tabIndex = button.dataset.tab;
+      
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+      tabPanels.forEach(panel => panel.classList.remove('active'));
+      
+      button.classList.add('active');
+      document.querySelector(`[data-panel="${tabIndex}"]`).classList.add('active');
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Tab"
+        },
+        {
+          "type": "select",
+          "id": "content_type",
+          "label": "Content Type",
+          "options": [
+            {"value": "text", "label": "Text Only"},
+            {"value": "image", "label": "Image Only"},
+            {"value": "mixed", "label": "Image + Text"}
+          ],
+          "default": "text"
+        },
+        {
+          "type": "richtext",
+          "id": "text_content",
+          "label": "Text Content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs",
+      "blocks": [
+        {"type": "tab", "settings": {"tab_title": "Tab 1", "text_content": "<p>Content for tab 1</p>"}},
+        {"type": "tab", "settings": {"tab_title": "Tab 2", "text_content": "<p>Content for tab 2</p>"}},
+        {"type": "tab", "settings": {"tab_title": "Tab 3", "text_content": "<p>Content for tab 3</p>"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

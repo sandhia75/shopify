@@ -1,0 +1,127 @@
+<div class="section newsletter" style="background: {{ section.settings.background_color }};">
+  <div class="container">
+    <div class="newsletter__content">
+      <div class="newsletter__header text-center">
+        {%- if section.settings.title != blank -%}
+          <h2 class="newsletter__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="newsletter__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- form 'customer', class: 'newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        
+        <div class="newsletter__form-wrapper">
+          <input 
+            type="email" 
+            name="contact[email]" 
+            placeholder="{{ 'newsletter.email' | t }}"
+            required
+            aria-label="{{ 'newsletter.email' | t }}"
+            class="newsletter__input"
+          >
+          <button type="submit" class="button button--primary newsletter__submit">
+            {{ 'newsletter.submit' | t }}
+          </button>
+        </div>
+
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter__success">{{ 'newsletter.success' | t }}</p>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <p class="newsletter__error">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .newsletter {
+    padding: 4rem 0;
+  }
+
+  .newsletter__content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .newsletter__title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter__subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+
+  .newsletter__form-wrapper {
+    display: flex;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .newsletter__input {
+    flex: 1;
+  }
+
+  .newsletter__success {
+    text-align: center;
+    margin-top: 1rem;
+    color: #10b981;
+    font-weight: 600;
+  }
+
+  .newsletter__error {
+    text-align: center;
+    margin-top: 1rem;
+    color: #ef4444;
+  }
+
+  @media (max-width: 768px) {
+    .newsletter__form-wrapper {
+      flex-direction: column;
+    }
+
+    .newsletter__title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Join Our Newsletter"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Subscribe to get special offers, free giveaways, and updates."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f9fafb"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

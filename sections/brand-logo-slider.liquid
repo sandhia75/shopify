@@ -1,0 +1,198 @@
+<div class="brand-logos section" style="background: {{ section.settings.background_color }};">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    
+    <div class="brand-logos__slider" data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed }}">
+      <div class="brand-logos__track">
+        {%- for block in section.blocks -%}
+          <div class="brand-logos__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="brand-logos__link">
+            {%- endif -%}
+            
+            {%- if block.settings.logo -%}
+              <img src="{{ block.settings.logo | img_url: '300x' }}" alt="{{ block.settings.name }}" loading="lazy">
+            {%- else -%}
+              <div class="brand-logos__placeholder">{{ block.settings.name }}</div>
+            {%- endif -%}
+            
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+        
+        {%- comment -%} Duplicate for seamless loop {%- endcomment -%}
+        {%- if section.settings.autoplay -%}
+          {%- for block in section.blocks -%}
+            <div class="brand-logos__item">
+              {%- if block.settings.logo -%}
+                <img src="{{ block.settings.logo | img_url: '300x' }}" alt="{{ block.settings.name }}" loading="lazy">
+              {%- else -%}
+                <div class="brand-logos__placeholder">{{ block.settings.name }}</div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .brand-logos {
+    padding: 4rem 0;
+    overflow: hidden;
+  }
+
+  .brand-logos__slider {
+    margin-top: 3rem;
+    overflow: hidden;
+  }
+
+  .brand-logos__track {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .brand-logos__slider[data-autoplay="true"] .brand-logos__track {
+    animation: scroll-logos 30s linear infinite;
+  }
+
+  .brand-logos__item {
+    flex: 0 0 auto;
+    width: 180px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+  }
+
+  .brand-logos__item:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  .brand-logos__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .brand-logos__item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-logos__placeholder {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+  }
+
+  @keyframes scroll-logos {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .brand-logos__slider[data-autoplay="true"]:hover .brand-logos__track {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 768px) {
+    .brand-logos__item {
+      width: 140px;
+      height: 60px;
+    }
+
+    .brand-logos__track {
+      gap: 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Brand Logo Slider",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Trusted By Leading Brands"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Auto-scroll",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Scroll Speed",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Brand Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand Name",
+          "info": "Shown if no image uploaded"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Logo Slider",
+      "blocks": [
+        { "type": "logo", "settings": { "name": "Brand 1" } },
+        { "type": "logo", "settings": { "name": "Brand 2" } },
+        { "type": "logo", "settings": { "name": "Brand 3" } },
+        { "type": "logo", "settings": { "name": "Brand 4" } },
+        { "type": "logo", "settings": { "name": "Brand 5" } },
+        { "type": "logo", "settings": { "name": "Brand 6" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

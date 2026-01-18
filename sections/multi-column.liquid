@@ -1,0 +1,207 @@
+<div class="multi-column section" style="background: {{ section.settings.background_color }};">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <div class="multi-column__grid multi-column__grid--{{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        <div class="multi-column__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image -%}
+            <div class="multi-column__image">
+              <img src="{{ block.settings.image | img_url: '400x' }}" alt="{{ block.settings.title }}" loading="lazy">
+            </div>
+          {%- endif -%}
+          
+          {%- if block.settings.icon_svg != blank -%}
+            <div class="multi-column__icon">
+              {{ block.settings.icon_svg }}
+            </div>
+          {%- endif -%}
+          
+          {%- if block.settings.title != blank -%}
+            <h3 class="multi-column__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          
+          {%- if block.settings.text != blank -%}
+            <div class="multi-column__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+          
+          {%- if block.settings.button_text != blank -%}
+            <a href="{{ block.settings.button_link }}" class="button button--secondary">
+              {{ block.settings.button_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .multi-column {
+    padding: var(--spacing-sections) 0;
+  }
+
+  .multi-column__grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .multi-column__grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .multi-column__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .multi-column__grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .multi-column__item {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .multi-column__item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .multi-column__image {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .multi-column__image img {
+    width: 100%;
+    display: block;
+  }
+
+  .multi-column__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.5rem;
+    color: var(--color-primary);
+  }
+
+  .multi-column__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .multi-column__text {
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .multi-column__grid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .multi-column__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Multi-Column",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Or SVG Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi-Column",
+      "blocks": [
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" }
+      ]
+    }
+  ]
+}
+{% endschema %}

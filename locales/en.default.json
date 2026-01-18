@@ -1,0 +1,98 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+    "general": {
+        "password_page": {
+            "opening_soon": "Coming Soon",
+            "password": "Enter Password",
+            "submit": "Enter"
+        },
+        "continue_shopping": "Continue shopping",
+        "navigation": {
+            "menu": "Menu"
+        },
+        "search": {
+            "search": "Search",
+            "placeholder": "Search products..."
+        },
+        "cart": {
+            "title": "Your cart",
+            "empty": "Your cart is empty",
+            "subtotal": "Subtotal",
+            "checkout": "Checkout",
+            "view_cart": "View cart",
+            "update": "Update",
+            "remove": "Remove"
+        },
+        "accessibility": {
+            "skip_to_text": "Skip to content",
+            "close": "Close",
+            "open_menu": "Open menu"
+        }
+    },
+    "products": {
+        "product": {
+            "add_to_cart": "Add to cart",
+            "sold_out": "Sold out",
+            "unavailable": "Unavailable",
+            "quantity": "Quantity",
+            "price": "Price",
+            "vendor": "Vendor",
+            "select_options": "Select options",
+            "quick_view": "Quick view",
+            "view_details": "View details",
+            "sale": "Sale",
+            "from_price": "From {{ price }}"
+        }
+    },
+    "collections": {
+        "general": {
+            "no_products": "No products found",
+            "view_all": "View all",
+            "filter_by": "Filter by",
+            "sort_by": "Sort by",
+            "apply_filters": "Apply filters",
+            "clear_filters": "Clear all"
+        },
+        "sorting": {
+            "featured": "Featured",
+            "best_selling": "Best selling",
+            "alphabetically_a_z": "Alphabetically, A-Z",
+            "alphabetically_z_a": "Alphabetically, Z-A",
+            "price_low_to_high": "Price, low to high",
+            "price_high_to_low": "Price, high to low",
+            "date_new_to_old": "Date, new to old",
+            "date_old_to_new": "Date, old to new"
+        }
+    },
+    "customer": {
+        "account": {
+            "title": "Account",
+            "logout": "Log out"
+        },
+        "login": {
+            "title": "Login",
+            "email": "Email",
+            "password": "Password",
+            "submit": "Sign in"
+        }
+    },
+    "newsletter": {
+        "title": "Subscribe to our newsletter",
+        "email": "Email address",
+        "submit": "Subscribe",
+        "success": "Thanks for subscribing!"
+    },
+    "404": {
+        "title": "Page not found",
+        "subtitle": "The page you're looking for doesn't exist",
+        "button": "Back to home"
+    }
+}
